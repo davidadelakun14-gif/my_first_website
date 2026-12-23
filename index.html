@@ -1,0 +1,703 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>David | Official Website</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #00c6ff;
+    --purple: #8b5cf6;
+    --dark: #0b1020;
+    --light: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(11,16,32,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+/* HOME SECTION */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at top right, #35216c, transparent 40%),
+    linear-gradient(135deg, #0b1020, #151b38);
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+.home-content h3 {
+    font-size: 25px;
+    color: var(--blue);
+}
+
+.home-content h1 {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.home-content h1 span {
+    background: linear-gradient(90deg, #00c6ff, #a855f7);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.home-content p {
+    font-size: 18px;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00c6ff, #8b5cf6);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0,198,255,0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--blue);
+}
+
+/* ABOUT SECTION */
+
+#about {
+    background: #11182d;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.about-image {
+    width: 280px;
+    height: 320px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #00c6ff, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    font-weight: bold;
+    box-shadow: 0 10px 40px rgba(0,198,255,0.2);
+}
+
+.about-text {
+    max-width: 600px;
+}
+
+.about-text h3 {
+    font-size: 30px;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+/* SERVICES SECTION */
+
+#services {
+    background: #0b1020;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: #151e38;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px rgba(0,198,255,0.15);
+}
+
+.service-card .icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #cbd5e1;
+}
+
+/* CONTACT SECTION */
+
+#contact {
+    background: #11182d;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-container p {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #34415e;
+    background: #0b1020;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--blue);
+}
+
+textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+form button {
+    align-self: flex-start;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #080c18;
+    color: #94a3b8;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 768px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 70px;
+        right: -100%;
+        width: 100%;
+        background: #11182d;
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        transition: 0.4s;
+    }
+
+    nav.active {
+        right: 0;
+    }
+
+    .home-content h1 {
+        font-size: 42px;
+    }
+
+    .home-content h3 {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .about-image {
+        width: 230px;
+        height: 250px;
+    }
+}
+
+/* ANIMATION */
+
+.fade-in {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">DAVID.</div>
+
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME SECTION -->
+
+<section id="home">
+
+    <div class="home-content fade-in">
+
+        <h3>WELCOME TO MY WEBSITE</h3>
+
+        <h1>
+            Hi, I'm <span>David</span>
+        </h1>
+
+        <p>
+            Welcome to my official website. I am passionate about
+            creativity, technology, innovation and making a positive
+            impact through everything I do.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#about" class="btn">
+                Discover More
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about-container">
+
+        <div class="about-image">
+            D
+        </div>
+
+        <div class="about-text">
+
+            <h3>Who Is David?</h3>
+
+            <p>
+                Hello! My name is David. Welcome to my personal
+                website, where I share my interests, goals,
+                creativity and passion for excellence.
+            </p>
+
+            <p>
+                I believe in learning new things, developing
+                innovative ideas and working hard to achieve
+                great success.
+            </p>
+
+            <p>
+                My vision is to grow, inspire others and make
+                a meaningful difference in the world.
+            </p>
+
+            <a href="#contact" class="btn">
+                Get In Touch
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section id="services">
+
+    <h2 class="section-title">
+        My <span>Services</span>
+    </h2>
+
+    <div class="services-container">
+
+        <div class="service-card">
+
+            <div class="icon">💻</div>
+
+            <h3>Web Development</h3>
+
+            <p>
+                Creating beautiful, modern and responsive
+                websites for different purposes.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🎨</div>
+
+            <h3>Creative Design</h3>
+
+            <p>
+                Developing creative designs and visual
+                experiences that stand out.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">🚀</div>
+
+            <h3>Innovation</h3>
+
+            <p>
+                Exploring new ideas, technology and
+                innovative solutions.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="icon">📚</div>
+
+            <h3>Learning</h3>
+
+            <p>
+                Continuously learning new skills and
+                improving personal development.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <div class="contact-container">
+
+        <p>
+            Have a question or want to get in touch?
+            Send me a message below!
+        </p>
+
+        <form id="contactForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Subject"
+                required
+            >
+
+            <textarea
+                id="message"
+                placeholder="Write your message here..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">
+                Send Message 🚀
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        <span>DAVID</span>. All Rights Reserved.
+    </p>
+
+    <p>Designed with ❤️ for excellence.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+
+    navbar.classList.toggle("active");
+
+    menuBtn.textContent =
+        navbar.classList.contains("active") ? "✕" : "☰";
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navbar.classList.remove("active");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + name +
+        "! Your message has been prepared. " +
+        "Connect this form to an email service to receive messages."
+    );
+
+    this.reset();
+
+});
+
+
+// SIMPLE SCROLL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("fade-in");
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+
+document.querySelectorAll(
+    ".service-card, .about-text, .about-image"
+).forEach(element => {
+
+    observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
+```
